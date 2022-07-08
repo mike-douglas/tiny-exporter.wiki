@@ -95,7 +95,7 @@ Most likely you'll use this endpoint to set custom buckets for your histogram me
 curl  -X PUT http://localhost:5000/api/v2/metric/histogram/test \
       -H 'Content-Type: application/json; charset=utf-8' \
       -d $'{
-        "help": "Slow API Response Time"
+        "help": "Slow API Response Time",
         "buckets": [0.5, 1, 2, 5, 10, 20, "+Inf"]
       }'
 ```
@@ -123,7 +123,7 @@ This is an example of setting the help text and labels for a metric named 'temp'
 curl  -X PUT http://localhost:5000/api/v2/metric/gauge/temp \
       -H 'Content-Type: application/json; charset=utf-8' \
       -d $'{
-        "help": "Core Temperature (c)"
+        "help": "Core Temperature (c)",
         "labels": {
           "scale": "celsius"
         }
