@@ -22,11 +22,13 @@ curl  -X POST http://localhost:5000/api/v2/metric/counter/test \
 ```
 
 Response:
+`200 OK`
 
-```http
-HTTP/1.0 200 OK
-
-OK
+```json
+{
+  "result": "Saved",
+  "status": "OK"
+}
 ```
 
 ## Store a gauge value
@@ -46,11 +48,13 @@ curl  -X POST http://localhost:5000/api/v2/metric/gauge/test \
 ```
 
 Response:
+`200 OK`
 
-```http
-HTTP/1.0 200 OK
-
-OK
+```json
+{
+  "result": "Saved",
+  "status": "OK"
+}
 ```
 
 ## Store a histogram value
@@ -73,10 +77,13 @@ curl  -X POST http://localhost:5000/api/v2/metric/histogram/test \
 
 Response:
 
-```http
-HTTP/1.0 200 OK
+`200 OK`
 
-OK
+```json
+{
+  "result": "Saved",
+  "status": "OK"
+}
 ```
 
 ## Configuring metrics
@@ -92,20 +99,23 @@ You'd want to do this if you would like to customize the "HELP" text in the expo
 Most likely you'll use this endpoint to set custom buckets for your histogram metric. For example:
 
 ```bash
-curl  -X PUT http://localhost:5000/api/v2/metric/histogram/test \
+curl  -X PUT http://localhost:5000/api/v2/metric/histogram/pizza_delivery \
       -H 'Content-Type: application/json; charset=utf-8' \
       -d $'{
-        "help": "Slow API Response Time",
-        "buckets": [0.5, 1, 2, 5, 10, 20, "+Inf"]
+        "help": "Pizza Delivery Time (seconds)",
+        "buckets": [120, 300, 1200, 2700, 3600, "+Inf"]
       }'
 ```
 
 Response:
 
-```http
-HTTP/1.0 200 OK
+`201 CREATED`
 
-OK
+```json
+{
+  "result": "Created",
+  "status": "OK"
+}
 ```
 
 `"+Inf"` is required for Prometheus and should always be set. The other bucket values must be numerical.
